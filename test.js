@@ -1,7 +1,13 @@
-const { add } = require('./app');
+const { calculateBMI, getBMICategory } = require('./app');
 
-if (add(2, 3) !== 5) {
-    throw new Error("Test failed!");
+const bmi = calculateBMI(70, 1.75);
+
+if (Math.round(bmi) !== 23) {
+    throw new Error("BMI calculation test failed!");
+}
+
+if (getBMICategory(bmi) !== "Normal weight") {
+    throw new Error("BMI category test failed!");
 }
 
 console.log("All tests passed!");
