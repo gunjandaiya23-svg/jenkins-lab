@@ -31,7 +31,7 @@ pipeline {
                 echo "Deploying BMI project (optional step)..."
                 # For Node.js, deployment could just be packaging files or copying
                 mkdir -p dist
-                cp -r * dist/
+                rsync -av --exclude='dist' ./ dist/
                 echo "Deployment step completed - files copied to dist/"
                 '''
             }
